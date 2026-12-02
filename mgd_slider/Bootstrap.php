@@ -18,6 +18,8 @@ final class Bootstrap extends Bootstrapper
     public function boot(Dispatcher $dispatcher): void
     {
         parent::boot($dispatcher);
+        // Konto verbinden: Domain-Prüfung /?mgd_verify=… beantworten (Baukasten 1.20)
+        Setup::answerVerify();
         // Kern lokal eingebettet > src/Core/*.php (kommt vom Generator)
         $core = __DIR__ . '/src/Core/';
         foreach (['Config', 'Limits', 'Prime', 'Renderer'] as $file) {
