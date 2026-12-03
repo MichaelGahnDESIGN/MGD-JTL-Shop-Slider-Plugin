@@ -13,6 +13,11 @@ Mit diesem Plugin baust du einen Bild-Slider für deinen JTL-Shop. Es gibt zwei 
 
 Es gibt nie einen Artikel ohne Bild, nie einen nicht lieferbaren Artikel und nie ein Variations-Kind.
 
+## Neu ab Version 2.5.5
+
+- Jede MGD-Seite hat oben denselben Kopf mit Umschalter **Automatisch · Hell · Dunkel** und dem Knopf **Jetzt prüfen**.
+- Es gibt eine **Lizenzkarte**. Dort siehst du deinen kostenlosen Schlüssel (verdeckt, mit Klick auf **Anzeigen** sichtbar).
+
 ## Kostenlos und Pro
 
 - Kostenlos: bis zu **5 Slider**. Beim 6. Slider kommt die Meldung "Das Limit von 5 Slidern ist erreicht. Mit einer Pro-Lizenz sind es unbegrenzt viele."
