@@ -2,7 +2,7 @@
 
 ## [2.5.5] - 2026-12-03
 
-- Einheitlicher Seitenkopf, Lizenzkarte mit Free-Schlüssel, Farben nur Schwarz/Weiß/Rot (Baukasten 1.22.0).
+- Einheitlicher Seitenkopf, Lizenzkarte mit Free-Schlüssel, Farben nur Schwarz/Weiß/Rot (Baukasten 1.22.1).
 - Rahmenfarbe des Sliders ist jetzt neutrales Grau (passt zu Schwarz/Weiß/Rot). Das OPC-Portlet steht jetzt in der Gruppe „MGD Tools“.
 
 ## [2.5.4] - 2026-12-03
