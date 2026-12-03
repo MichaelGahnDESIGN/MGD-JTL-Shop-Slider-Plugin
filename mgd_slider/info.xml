@@ -29,7 +29,7 @@
             <Portlet>
                 <Title>MGD Slider</Title>
                 <Class>MGDSlider</Class>
-                <Group>content</Group>
+                <Group>MGD Tools</Group>
                 <Active>1</Active>
             </Portlet>
         </Portlets>

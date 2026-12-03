@@ -193,7 +193,7 @@ final class AdminPage
             . $this->field('Feste Höhe in Pixel (0 = Seitenverhältnis nutzen)', '<input class="form-control" type="number" name="mgd_heightPx" min="0" max="1200" value="' . (int) $c['heightPx'] . '">')
             . $this->field('Bild einpassen', $this->select('mgd_fit', ['cover' => 'Füllen (Rand wird beschnitten)', 'contain' => 'Ganz zeigen (evtl. mit Rand)'], $c['fit']))
             . $this->field('Textausrichtung', $this->select('mgd_align', ['left' => 'Links', 'center' => 'Mitte', 'right' => 'Rechts'], $c['align']))
-            . $this->field('Akzentfarbe (leer = Farbe vom Theme, Format #aabbcc)', '<input class="form-control" type="text" name="mgd_accent" maxlength="7" pattern="#[0-9a-fA-F]{6}" value="' . $this->e($c['accent']) . '">')
+            . $this->field('Akzentfarbe (leer = Farbe vom Theme, Format #cc0000)', '<input class="form-control" type="text" name="mgd_accent" maxlength="7" pattern="#[0-9a-fA-F]{6}" value="' . $this->e($c['accent']) . '">')
             . '</fieldset>';
 
         // Klassisch

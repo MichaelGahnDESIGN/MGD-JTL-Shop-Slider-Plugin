@@ -1,5 +1,9 @@
 # Änderungen
 
+## Unveröffentlicht
+
+- Rahmenfarbe des Sliders ist jetzt neutrales Grau (passt zu Schwarz/Weiß/Rot). Das OPC-Portlet steht jetzt in der Gruppe „MGD Tools“.
+
 ## [2.5.3] - 2026-12-03
 
 - Dunkel-Modus: Fokusrahmen im Katalog gut sichtbar (Baukasten 1.21.6).

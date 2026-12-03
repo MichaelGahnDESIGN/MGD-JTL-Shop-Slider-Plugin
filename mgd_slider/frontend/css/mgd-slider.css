@@ -4,7 +4,7 @@
   --mgd-on-accent-c: var(--mt-on-accent, #fff);
   --mgd-surface-c: var(--mt-surface, #fff);
   --mgd-text-c: var(--mt-text, #16181c);
-  --mgd-border-c: var(--mt-border-strong, #7b828b);
+  --mgd-border-c: var(--mt-border-strong, #808080);
   --mgd-radius: var(--mt-r-lg, 12px);
   position: relative; display: block; margin: 0 0 1.5rem; border-radius: var(--mgd-radius); overflow: hidden;
   background: var(--mt-surface-2, #eceef0); color: var(--mgd-text-c); font-family: inherit;
