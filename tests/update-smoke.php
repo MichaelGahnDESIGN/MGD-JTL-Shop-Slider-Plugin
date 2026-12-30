@@ -1,13 +1,13 @@
 <?php
 
-// Rauchtest Updates-Tab, laeuft ohne JTL und ohne Netz: php tests/update-smoke.php
+// Rauchtest Update-Bereich (Baukasten ab 1.37), läuft ohne JTL und ohne Netz: php tests/update-smoke.php
 declare(strict_types=1);
 
-require __DIR__ . '/../mgd_slider/src/UpdateTab.php';
+require __DIR__ . '/kit-autoload.php';
 
-use Plugin\mgd_slider\UpdateTab;
-
-UpdateTab::registerAutoload();
+use Plugin\mgd_slider\Kit\Platform\Jtl\{Config, Setup};
+use Plugin\mgd_slider\Kit\Update\Admin\{InstallReporting, UpdatesPage};
+use Plugin\mgd_slider\Kit\Update\Factory;
 
 $fails = 0;
 $check = static function (string $name, bool $ok) use (&$fails): void {
@@ -15,71 +15,88 @@ $check = static function (string $name, bool $ok) use (&$fails): void {
     $fails += $ok ? 0 : 1;
 };
 $tmp = sys_get_temp_dir() . '/mgd_slider_upd_' . bin2hex(random_bytes(4));
-$delivered = [];
-$make = static function (string $dir, bool $csrf, bool $rights, string $version = '0.1.0') use (&$delivered): UpdateTab {
-    return new UpdateTab(
-        $dir,
-        $version,
+mkdir($tmp, 0700, true);
+$on = false;
+$pings = 0;
+// ohne Prüfsummen-Adresse und ohne Root-Keys, sonst ginge der Test ins Netz
+$make = static function (bool $csrf, bool $rights) use ($tmp, &$on, &$pings): UpdatesPage {
+    return Factory::page(
+        $tmp . '/keine-root-keys.json',
+        $tmp,
+        'mgd-slider',
+        'free',
+        'MGD Slider',
+        '2.5.11',
         'shop.example.test',
         '5.8.2',
         static fn (): bool => $csrf,
         static fn (): bool => $rights,
         '<input type="hidden" name="jtl_token" value="TEST">',
-        static function (string $f) use (&$delivered): void {
-            $delivered[] = $f;
-        }
+        null,
+        ['info.xml'],
+        null,
+        new InstallReporting(
+            static function () use (&$pings): void {
+                $pings++;
+            },
+            static function () use (&$on): bool {
+                return $on;
+            },
+            static function (bool $v) use (&$on): void {
+                $on = $v;
+            },
+            static fn (): string => 'Stand-Text',
+            'Hinweis-Text',
+        ),
     );
 };
 $stateFile = $tmp . '/state.json';
+$state = static fn (): string => is_file($stateFile) ? (string) file_get_contents($stateFile) : '';
 
 // Ohne Recht
-$html = $make($tmp, true, false)->render('POST', ['mgd_update_action' => 'check_now']);
-$check('ohne Recht: Meldung Berechtigung', str_contains($html, 'Berechtigung'));
-$check('ohne Recht: keine Aktion, kein Zustand', !is_file($stateFile));
-$check('ohne Recht: kein Formular', !str_contains($html, '<form'));
+$r = $make(true, false)->handle('POST', ['mgd_update_action' => 'check_now']);
+$check('ohne Recht: Meldung Berechtigung', str_contains($r['html'], 'Berechtigung'));
+$check('ohne Recht: keine Aktion, kein Formular', $state() === '' && !str_contains($r['html'], '<form'));
 
 // Ohne CSRF
-$html = $make($tmp, false, true)->render('POST', ['mgd_update_action' => 'save_settings', 'checks_enabled' => '1']);
-$check('ohne CSRF: Token-Meldung', str_contains($html, 'Sicherheits-Token'));
-$check('ohne CSRF: nichts gespeichert', !is_file($stateFile));
-$html = $make($tmp, false, true)->render('POST', ['mgd_update_action' => 'deliver', 'confirm' => '1']);
-$check('ohne CSRF: kein Download', $delivered === []);
+$r = $make(false, true)->handle('POST', ['mgd_update_action' => 'save_install', 'install_report' => '1']);
+$check('ohne CSRF: Token-Meldung', str_contains($r['html'], 'Sicherheits-Token'));
+$check('ohne CSRF: Schalter bleibt aus', $on === false && $state() === '');
+$r = $make(false, true)->handle('POST', ['mgd_update_action' => 'deliver', 'confirm' => '1']);
+$check('ohne CSRF: kein Download', $r['deliver'] === null);
 
-// GET ohne Einschalten: kein Abruf
-$html = $make($tmp, true, true)->render('GET', []);
-$check('GET: Seite kommt', str_contains($html, 'Update-Prüfung einschalten'));
-$check('GET: kein Abruf (kein last_check, kein Ergebnis)', !is_file($stateFile) || !str_contains((string) file_get_contents($stateFile), 'last_check'));
+// Seite ansehen: kein Abruf, auch nicht mit dem alten Schalter
+$html = $make(true, true)->handle('GET', [])['html'];
+$check('GET: Seite kommt', str_contains($html, 'Jetzt nach Updates suchen'));
+$check('GET: Schalter "Automatische Updates" ist aus', str_contains($html, 'name="install_report"') && str_contains($html, 'Automatische Updates') && !str_contains($html, ' checked'));
+$check('GET: kein Abruf', !str_contains($state(), 'last_check'));
+file_put_contents($stateFile, '{"enabled":true}');
+$make(true, true)->handle('GET', []);
+$check('alter Schalter zählt nicht mehr', !str_contains($state(), 'last_check'));
 
-// Datenordner abgesichert
-$check('Datenordner: .htaccess Deny', is_file($tmp . '/.htaccess') && str_contains((string) file_get_contents($tmp . '/.htaccess'), 'denied'));
-$check('Datenordner: index.html', is_file($tmp . '/index.html'));
+// Klick prüft genau einmal, ohne Root-Keys = Kanal nicht eingerichtet
+$html = $make(true, true)->handle('POST', ['mgd_update_action' => 'check_now'])['html'];
+$check('Jetzt prüfen geht auch mit Schalter aus', $on === false && str_contains($state(), 'last_check'));
+$check('ohne Root-Keys kein Update (nicht eingerichtet)', stripos($html, 'nicht eingerichtet') !== false);
 
-// Einschalten mit Token, dann leere Root-Keys = Kanal nicht eingerichtet (B1)
-$make($tmp, true, true)->render('POST', ['mgd_update_action' => 'save_settings', 'checks_enabled' => '1']);
-$check('Einstellung mit CSRF gespeichert', str_contains((string) file_get_contents($stateFile), '"enabled":true'));
-// direkt über die Factory ohne Prüfsummen-Adresse, sonst ginge der Test ins Netz
-$bare = \Plugin\mgd_slider\Update\Factory::page(__DIR__ . '/../mgd_slider/update/root-keys.json', $tmp, UpdateTab::PRODUCT, UpdateTab::EDITION, UpdateTab::PLUGIN_NAME, '0.1.0', 'shop.example.test', '5.8.2', static fn (): bool => true, static fn (): bool => true, '');
-$html = $bare->handle('POST', ['mgd_update_action' => 'check_now'])['html'];
-$check('B1: ohne Root-Keys kein Update (nicht eingerichtet)', stripos($html, 'nicht eingerichtet') !== false);
-// einfacher Modus verdrahtet, nur statisch geprüft
-$check('einfacher Modus: Adresse der Prüfsummen-Datei', UpdateTab::SIMPLE_URL === 'https://theme.michael-gahn.de/plugin-updates/mgd-slider.json');
-$check('einfacher Modus: UpdateTab gibt die Adresse weiter', str_contains((string) file_get_contents(__DIR__ . '/../mgd_slider/src/UpdateTab.php'), "['info.xml'],\n                self::SIMPLE_URL"));
+// Schalter speichern
+$make(true, true)->handle('POST', ['mgd_update_action' => 'save_install', 'install_report' => '1']);
+$check('Schalter mit CSRF gespeichert', $on === true);
+$make(true, true)->handle('POST', ['mgd_update_action' => 'save_install']);
+$check('Schalter wieder aus', $on === false);
 
 // Anzeige escaped
-file_put_contents($stateFile, json_encode(['enabled' => true, 'last_check' => time(), 'last_result' => ['status' => 'up_to_date', 'message' => '<script>alert(1)</script>']]));
-$html = $make($tmp, true, true)->render('GET', []);
+file_put_contents($stateFile, json_encode(['last_check' => time(), 'last_result' => ['status' => 'up_to_date', 'message' => '<script>alert(1)</script>']]));
+$html = $make(true, true)->handle('GET', [])['html'];
 $check('escaped: kein rohes <script>', !str_contains($html, '<script>') && str_contains($html, '&lt;script&gt;'));
 
-// Kaputte Version: Meldung, kein Absturz, escaped
-$html = $make($tmp . '_x', true, true, '<b>x')->render('GET', []);
-$check('Version ungueltig: Hinweis statt Absturz', str_contains($html, 'nicht verfügbar') && !str_contains($html, '<b>x'));
+// Prüfsummen-Adresse im Baukasten
+$check('Baukasten kennt die Prüfsummen-Datei vom Slider', Config::PRODUCT === 'mgd-slider' && Setup::SIMPLE_PREFIX === 'https://theme.michael-gahn.de/plugin-updates/');
 
 // aufräumen
-foreach ([$tmp, $tmp . '_x'] as $d) {
-    foreach (glob($d . '/{,.}*', GLOB_BRACE) ?: [] as $f) {
-        is_file($f) && unlink($f);
-    }
-    is_dir($d) && rmdir($d);
+foreach (glob($tmp . '/{,.}[!.]*', GLOB_BRACE) ?: [] as $f) {
+    is_file($f) && unlink($f);
 }
+is_dir($tmp) && @rmdir($tmp);
 echo $fails === 0 ? "ALLES OK\n" : "$fails FEHLER\n";
 exit($fails === 0 ? 0 : 1);

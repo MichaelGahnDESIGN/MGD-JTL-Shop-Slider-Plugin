@@ -114,10 +114,11 @@ php tests/smoke-jtl.php /pfad/zum/shop https://shop-adresse
 
 Das Skript legt Test-Slider an und räumt sie wieder auf.
 
-Test für den Reiter Updates (ohne JTL, ohne Netz):
+Tests für den Update-Bereich und den Schalter „Automatische Updates“ (ohne JTL, ohne Netz, ab Baukasten 1.37):
 
 ```
 php tests/update-smoke.php
+php tests/install-smoke.php
 ```
 
 Der Update-Client in `src/Update` wird vom Generator erzeugt (`bin/build-update-client.php` im Pro-Repository). Bitte nicht von Hand ändern.
