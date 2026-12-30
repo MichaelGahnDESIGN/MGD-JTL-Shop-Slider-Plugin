@@ -28,7 +28,7 @@ final class Bootstrap extends Bootstrapper
         require_once __DIR__ . '/src/SliderRepository.php';
         require_once __DIR__ . '/src/PrimeCandidates.php';
         require_once __DIR__ . '/src/AdminPage.php';
-        // Baukasten (Updates, Weitere Plugins, Installation melden) laedt JTL von selbst > Kit/
+        // Baukasten (Updates, Weitere Plugins, Automatische Updates) laedt JTL von selbst > Kit/
         // Aktiv-Meldung max 1x am Tag, nur im Backend nie im Frontend
         if (Setup::isBackend()) {
             Setup::forShop($this->getPlugin())?->ping();

@@ -32,7 +32,7 @@ $http = new class ($calls) implements Transport {
 };
 $now = 1_800_000_000;
 $make = static function () use ($http, $tmp, &$now): InstallClient {
-    return new InstallClient($http, new JsonFileStore($tmp . '/install.json'), 'mgd-slider', 'jtl5', '2.5.11', 'shop.example.test', static function () use (&$now): int {
+    return new InstallClient($http, new JsonFileStore($tmp . '/install.json'), 'mgd-slider', 'jtl5', '2.5.12', 'shop.example.test', static function () use (&$now): int {
         return $now;
     });
 };
@@ -74,7 +74,7 @@ $now += 86400 * 2;
 $check('danach wird nichts mehr gesendet', $client->ping(true) === false && count($calls) === $n);
 
 // falscher Produktname > null statt Absturz
-$check('falsches Produkt gibt null', Jtl::client($tmp, 'Kaputt Name!', '2.5.11', 'shop.example.test') === null);
+$check('falsches Produkt gibt null', Jtl::client($tmp, 'Kaputt Name!', '2.5.12', 'shop.example.test') === null);
 
 // aufräumen
 foreach (glob($tmp . '/{,.}[!.]*', GLOB_BRACE) ?: [] as $f) {

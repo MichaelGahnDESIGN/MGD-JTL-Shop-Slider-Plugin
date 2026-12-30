@@ -26,7 +26,7 @@ $make = static function (bool $csrf, bool $rights) use ($tmp, &$on, &$pings): Up
         'mgd-slider',
         'free',
         'MGD Slider',
-        '2.5.11',
+        '2.5.12',
         'shop.example.test',
         '5.8.2',
         static fn (): bool => $csrf,

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jtlshopplugin>
     <Name>MGD Slider</Name>
-    <Description>Slider für JTL-Shop 5: klassisch mit eigenen Slides oder Prime mit Slides automatisch aus Shop-Artikeln. Barrierefrei bedienbar, getestet mit JTL-Shop 5.8.2. Meldet sich höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Abschaltbar in den Einstellungen.</Description>
+    <Description>Slider für JTL-Shop 5: klassisch mit eigenen Slides oder Prime mit Slides automatisch aus Shop-Artikeln. Barrierefrei bedienbar, getestet mit JTL-Shop 5.8.2. Automatische Updates sind ab Werk aus. Nur wenn du sie einschaltest, meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID).</Description>
     <Author>Michael Gahn DESIGN</Author>
     <URL>https://themes.michael-gahn.de</URL>
     <PluginID>mgd_slider</PluginID>
     <XMLVersion>100</XMLVersion>
     <MinShopVersion>5.8.2</MinShopVersion>
     <CreateDate>2026-11-06</CreateDate>
-    <Version>2.5.11</Version>
+    <Version>2.5.12</Version>
     <Install>
         <FlushTags>CACHING_GROUP_TEMPLATE,CACHING_GROUP_PLUGIN</FlushTags>
         <Adminmenu>

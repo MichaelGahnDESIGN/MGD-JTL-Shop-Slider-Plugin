@@ -43,7 +43,7 @@ final class UpdateTab
         callable $canManage,
         private readonly string $csrfField,
         ?callable $sendFile = null,
-        // Schalter Installation melden (Install-Client), null = kein Schalter
+        // Schalter Automatische Updates (Install-Client), null = kein Schalter
         private readonly ?InstallReporting $install = null,
     ) {
         $this->csrfValid = $csrfValid;

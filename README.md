@@ -44,7 +44,7 @@ Im Plugin gibt es den Reiter **Übersicht**. Dort steht der Bereich **Updates**.
 So geht es, Schritt für Schritt:
 
 1. Backend > Plugins > "MGD Slider" > Reiter **Übersicht**.
-2. Setze das Häkchen **Update-Prüfung einschalten** und klicke auf **Speichern**. Ohne Häkchen ruft das Plugin nichts ab.
+2. Setze das Häkchen **Automatische Updates** und klicke auf **Speichern**. Ohne Häkchen ruft das Plugin nichts ab.
 3. Oder klicke einfach auf **Jetzt nach Updates suchen**. Das gilt nur für diesen einen Abruf.
 4. Gibt es ein Update, setze das Häkchen bei der Bestätigung und lade das Paket herunter. Das Plugin prüft es (Signatur, Prüfsumme, Inhalt).
 5. Speichere die geprüfte ZIP-Datei. Mache vorher eine Datensicherung.
@@ -57,7 +57,7 @@ Wichtig:
 - Der Zustand liegt in `<Shop>/templates_c/mgd_slider_update/` (mit Zugriffssperre für Apache; bei nginx bitte den Ordner selbst sperren).
 - ⚠️ Der Update-Kanal arbeitet im einfachen Modus: Eine kleine Textdatei auf theme.michael-gahn.de (`plugin-updates/mgd-slider.json`) nennt Version und SHA-256-Prüfsumme, das ZIP kommt von GitHub, die Prüfsumme wird beim Download nachgerechnet. Das ist eine Prüfsumme, keine Signatur.
 - Der Reiter **Weitere Plugins** zeigt andere MGD-Plugins für JTL-Shop. Es wird nichts installiert, installiert wird immer von Hand in der JTL-Pluginverwaltung.
-- Im Reiter **Übersicht** steht auch der Schalter **Installation bei Michael Gahn DESIGN melden** (ab Werk an). Das Plugin meldet sich höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Abgeschaltet läuft der Slider genauso weiter.
+- Im Reiter **Übersicht** steht auch der Schalter **Automatische Updates** (ab Werk aus). Schaltest du sie ein, meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Abgeschaltet läuft der Slider genauso weiter.
 - Details zum Update-Client: `docs/JTL-UPDATE-CLIENT.md` im Pro-Repository.
 
 ## Einen Slider anlegen
@@ -138,7 +138,7 @@ Im JTL-Backend zeigt der Reiter **Übersicht** des Plugins die MGD-Seite:
 
 Der Slider setzt keine eigenen Cookies und braucht keine Besucherdaten. Bilder und Skripte kommen vom eigenen Shop-Server.
 
-Nur wenn der Schalter "Installation melden" an ist (ab Werk), meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de: Plugin, Version, Shopsystem, Domain und eine zufällige ID. Die Update-Prüfung ruft ebenfalls theme.michael-gahn.de auf. Abgeschaltet läuft der Slider genauso weiter.
+Nur wenn du den Schalter „Automatische Updates“ einschaltest (ab Werk aus), meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de: Plugin, Version, Shopsystem, Domain und eine zufällige ID. Die Update-Prüfung ruft ebenfalls theme.michael-gahn.de auf. Abgeschaltet läuft der Slider genauso weiter.
 
 <!-- MGD-RELATED:START -->
 ## Skill-Empfehlungen
